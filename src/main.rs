@@ -20,20 +20,28 @@ pub struct AccountInfo<'a>{
     pub executable: bool,
 
 }
-impl <'a> AccountInfo <'a>{
-    pub fn borrow_data(&'a self) -> Ref< 'a, & 'a mut[u8]>{
+impl<'a> AccountInfo<'a> {
+    pub fn borrow_data(&self) -> Ref<'_, &'a mut [u8]> {
         self.data.borrow()
     }
-   pub fn try_borrow(&'a self) -> Result<Ref<'a, & 'a mut [u8]>, ProgramError>{
-        self.data.try_borrow()
-        .map_err( |_| ProgramError::AccountBorrowFailed)
-    }
-   pub  fn borrow_mut(&'a self) -> RefMut<'a, & 'a mut [u8]>{
+
+    pub fn borrow_data_mut(&self) -> RefMut<'_, &'a mut [u8]> {
         self.data.borrow_mut()
     }
-   pub fn try_borrow_mut(&'a self) -> Result<RefMut<'a ,& 'a  mut [u8]>, ProgramError>{
-        self.data.try_borrow_mut()
-        .map_err(|_| ProgramError::AccountBorrowFailed)
+
+    pub fn try_borrow_data(&self)
+        -> Result<Ref<'_, &'a mut [u8]>, ProgramError>
+    {
+        self.data
+            .try_borrow()
+            .map_err(|_| ProgramError::AccountBorrowFailed)
+    }
+
+    pub fn try_borrow_data_mut(&self)
+        -> Result<RefMut<'_, &'a mut [u8]>, ProgramError>
+    {
+        self.data
+            .try_borrow_mut()
+            .map_err(|_| ProgramError::AccountBorrowFailed)
     }
 }
-
